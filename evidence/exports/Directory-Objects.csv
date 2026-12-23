@@ -1,4 +1,0 @@
-"Name","SamAccountName","Enabled","DisplayName","UserPrincipalName","mail","ProxyAddresses"
-"tanmayirtargetserver","tanmayirtargetserver","True","tanmayirtargetserver",,,""
-"alice","alice","True","alice","alice@hybrididentity.site",,""
-"bob","bob","True","bob","bob@hybrididentity.site",,""
