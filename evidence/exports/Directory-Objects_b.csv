@@ -1,0 +1,4 @@
+"Name","SamAccountName","Enabled","UserPrincipalName","ProxyAddresses"
+"tanmayirtargetserver","tanmayirtargetserver","True",,""
+"alice","alice","True","alice@hybrididentity.site",""
+"bob","bob","True","bob@hybrididentity.site",""

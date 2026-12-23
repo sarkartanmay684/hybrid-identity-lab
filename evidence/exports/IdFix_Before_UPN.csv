@@ -1,0 +1,4 @@
+DISTINGUISHEDNAME,COMMONNAME,OBJECTCLASS,ATTRIBUTE,ERROR,VALUE,UPDATE,PROPOSEDACTION,ACTION
+"CN=Anuj,OU=HybridSyncPilot,DC=corp,DC=local",Anuj,user,userPrincipalName,TopLevelDomain,anuj@corp.local,anuj@corp.local,Edit,
+"CN=Charles,OU=HybridSyncPilot,DC=corp,DC=local",Charles,user,userPrincipalName,TopLevelDomain,charles@corp.local,charles@corp.local,Edit,
+"CN=Shyamali,OU=HybridSyncPilot,DC=corp,DC=local",Shyamali,user,userPrincipalName,TopLevelDomain,shyamali@corp.local,shyamali@corp.local,Edit,

@@ -1,0 +1,8 @@
+﻿"InventoryType","Name","ObjectType","DistinguishedName"
+"OU-scope inventory","alice","user","CN=alice,OU=HybridSyncPilot,DC=corp,DC=local"
+"OU-scope inventory","Anuj","user","CN=Anuj,OU=HybridSyncPilot,DC=corp,DC=local"
+"OU-scope inventory","bob","user","CN=bob,OU=HybridSyncPilot,DC=corp,DC=local"
+"OU-scope inventory","Charles","user","CN=Charles,OU=HybridSyncPilot,DC=corp,DC=local"
+"OU-scope inventory","Scope_Test","user","CN=Scope_Test,OU=HybridSyncPilot,DC=corp,DC=local"
+"OU-scope inventory","Shyamali","user","CN=Shyamali,OU=HybridSyncPilot,DC=corp,DC=local"
+"OU-scope inventory","Tanmay","user","CN=Tanmay,OU=HybridSyncPilot,DC=corp,DC=local"
