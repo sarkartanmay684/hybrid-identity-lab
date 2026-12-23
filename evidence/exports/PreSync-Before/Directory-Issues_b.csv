@@ -1,0 +1,2 @@
+"Issue","SamAccountName","Value","RecommendedFix"
+"BlankUPN","tanmayirtargetserver","","Assign a UPN using hybrididentity.site"
