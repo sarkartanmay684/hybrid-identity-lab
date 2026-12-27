@@ -2,7 +2,7 @@
 
 I connected an existing Windows Server 2022 Active Directory domain to Microsoft Entra ID. I changed where users authenticate, diagnosed a duplicate email alias and recovered a cloud user after an OU move triggered deletion.
 
-**[Practical report (PDF)](evidence/Hybrid-Identity-Lab-Evidence.pdf)** / [Word copy](evidence/Hybrid-Identity-Lab-Evidence.docx) / [Screenshot and CSV index](evidence/evidence-index.md) / [PowerShell scripts](#reusable-powershell-scripts)
+**[Practical report (PDF)](evidence/Hybrid-Identity-Lab-Evidence.pdf)** / [Screenshot and CSV index](evidence/evidence-index.md) / [PowerShell scripts](#reusable-powershell-scripts)
 
 The [scope test](evidence/evidence-index.md#scope-deletion-and-recovery) is the quickest way to see what happened. Pages 4 and 5 of the report compare the cloud user before and after recovery.
 
@@ -61,7 +61,7 @@ IdFix is retained as a legacy tool used in this lab. Microsoft [deprecated it on
 - [Duplicate proxy-address experiment](docs/duplicate-attribute-test.md)
 - [OU scope deletion and recovery](docs/scope-deletion-recovery.md)
 - [Evidence by test, with screenshots and CSVs](evidence/evidence-index.md)
-- [Walkthrough outline](docs/video-outline.md)
+- [Written walkthrough](#walkthrough)
 
 ## Reusable PowerShell scripts
 
@@ -121,7 +121,9 @@ Outage behavior and manual PHS fallback are documented explanations. No controll
 
 ## Walkthrough
 
-[Five-minute walkthrough outline](docs/video-outline.md). The video is pending. The outline covers the two password-validation paths, Alice’s SSO session, the alias conflict and the original account recovery.
+1. **Check the sign-in method.** Compare the [initial PHS selection](evidence/screenshots/connect-installation-phs.png) with the [later PTA sign-in event](evidence/screenshots/pta-signin-details.png). The first shows a configuration choice. The second shows which method handled a password sign-in.
+2. **Trace the duplicate address.** [Event 6941](evidence/screenshots/duplicate-event-error.png) and [Connect Health](evidence/screenshots/duplicate-health-error.png) identify the conflict. The [later directory query](evidence/screenshots/duplicate-ad-corrected.png) shows Shyamali as the only AD owner of the alias.
+3. **Follow one account through recovery.** The [scope test](evidence/evidence-index.md#scope-deletion-and-recovery) shows what happened when I moved `Scope_Test` outside the pilot OU and returned it. Compare the [original Object ID](evidence/screenshots/scope-object-id-before.png) with the [later Object ID](evidence/screenshots/scope-object-id-after.png). The ID stayed the same even though the sign-in suffix changed.
 
 ## References
 
