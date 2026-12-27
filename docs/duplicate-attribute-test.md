@@ -45,21 +45,16 @@ The later query therefore supports one owner of this alias in the queried AD dom
 
 ## Cloud result and evidence limitation
 
-The supplied December Health capture displays **Duplicate Attribute = 0** and an empty selected error list. However, it is labelled **Edited tenant label**. Its edited service name cannot establish that it belongs to the same tenant as the earlier failure.
+Connect Health [identified both accounts](../evidence/screenshots/duplicate-health-error.png) during the original failure. A December screenshot showed zero duplicate attributes, but its tenant label was edited. I excluded it because it cannot establish that the same service cleared the error.
 
-The supported result is that the AD duplicate was corrected and the later AD query found one owner. A continuous same-tenant cloud-resolution claim remains unverified in the current publication evidence.
-
-For the public evidence, use the original Health capture with its actual service name and displayed Last sync time. If it belongs to a different tenant or run, describe it as a separate clean-state check. Replacing an image label does not resolve that distinction. The existing collision experiment does not need to be repeated just to organize the evidence.
+The [December query](../evidence/screenshots/duplicate-ad-corrected.png) supports the correction in AD. Clearance in the original cloud tenant remains unverified.
 
 ## Why a successful export is insufficient
 
 Microsoft Entra duplicate-attribute resiliency can quarantine a conflicting SMTP value while allowing the rest of the object to provision or update. A successful export is therefore not sufficient proof that the alias was accepted. Microsoft also describes a background recheck for resolved conflicts. See [duplicate-attribute resiliency](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-syncservice-duplicate-attribute-resiliency).
 
-The historical error event remains useful failure evidence after correction; a new matching success event is not invented in this report.
-
 IdFix's schema warning listed `proxyAddresses` among attributes not analyzed. Its empty after-result cannot replace the AD alias query and the relevant cloud reporting.
 
 ## Evidence
 
-The [duplicate-test evidence list](../evidence/evidence-index.md#duplicate-attribute-test) maps the failure, correction and follow-up captures to suggested repository filenames. Keep dates and tenant context alongside each image.
-
+The [evidence index](../evidence/evidence-index.md#duplicate-attribute-test) links Event 6941, the Connect Health details and the follow-up AD check.
