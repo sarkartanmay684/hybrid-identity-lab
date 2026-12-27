@@ -1,6 +1,6 @@
 # Evidence index
 
-Start with the [six-page practical report (PDF)](Hybrid-Identity-Lab-Evidence.pdf) or [download the Word version](Hybrid-Identity-Lab-Evidence.docx). Pages 4 and 5 follow one account through a cloud deletion and recovery.
+Start with the [six-page practical report (PDF)](Hybrid-Identity-Lab-Evidence.pdf). Pages 4 and 5 follow one account through a cloud deletion and recovery.
 
 The links below open individual excerpts from my lab screenshots. I cropped out unrelated parts of the desktop. Step numbers refer to the private lab log. September 2026 covers the original tenant and scope tests. The December directory and script checks were separate sessions.
 
