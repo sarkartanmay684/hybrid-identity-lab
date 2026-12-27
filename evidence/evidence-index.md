@@ -2,7 +2,7 @@
 
 Start with the [six-page practical report (PDF)](Hybrid-Identity-Lab-Evidence.pdf). Pages 4 and 5 follow one account through a cloud deletion and recovery.
 
-The screenshots below show the relevant parts of the original captures. The step numbers refer to my private lab log. The scope test and the later script validation used different cloud connector names.
+I built the original lab in `hybrididentity.onmicrosoft.com`. When I lost access, I recreated the setup to capture missing evidence. The recreated lab’s Connect Health and Operations excerpts omit the service and connector names. Step numbers refer to my lab log.
 
 ## Authentication and configuration
 
@@ -33,11 +33,13 @@ The IdFix schema warning excluded proxyAddresses from analysis. I checked that a
 
 I assigned the same SMTP alias to Tanmay and Shyamali. The [Application log](screenshots/duplicate-event-error.png) recorded ADSync Event 6941. Connect Health reported [one duplicate](screenshots/duplicate-health-count.png) and [identified both users](screenshots/duplicate-health-error.png) in steps 151 and 152.
 
-I removed the alias from Tanmay. The [AD query](screenshots/duplicate-ad-corrected.png) returned only Shyamali (step 154). A [separate Connect Health report](screenshots/duplicate-health-separate-service.png) showed zero duplicates for `hybrididentity1.onmicrosoft.com`. This does not confirm clearance for `hybrididentity.onmicrosoft.com`. [Compare the two services](../docs/duplicate-attribute-test.md#cloud-result-and-evidence-limitation).
+I removed the alias from Tanmay. The [AD query](screenshots/duplicate-ad-corrected.png) returned only Shyamali (step 154).
+
+**Recreated lab:** The [Connect Health excerpt](screenshots/duplicate-health-separate-service.png) shows zero duplicate attributes. I could not confirm clearance on the original tenant. [What each check establishes](../docs/duplicate-attribute-test.md#cloud-result-and-evidence-limitation).
 
 ## Scope deletion and recovery
 
-The evidence follows the order of the operations. The Deleted users screenshot appears earlier in the source log than the export that caused it.
+I tested deletion and recovery in the original tenant. The table follows the order of events, even where my screenshots had a different order in the lab log.
 
 | Stage | Lab step | Evidence |
 | --- | --- | --- |
@@ -55,12 +57,12 @@ The [recovery report](../docs/scope-deletion-recovery.md) explains the import ne
 
 ## Script validation
 
-| Script | Recorded result (step 188) |
+| Script | Recreated lab: results from step 188 |
 | --- | --- |
 | [Get-SyncStatus.ps1](../scripts/Get-SyncStatus.ps1) | [Service and scheduler](screenshots/sync-status-output.png): ADSync running, scheduler enabled, no cycle in progress. |
 | [Get-ScopeObjects.ps1](../scripts/Get-ScopeObjects.ps1) | [OU inventory](screenshots/ou-inventory-output.png) and [exported CSV](exports/ou-scope-inventory-20261221-212354.csv): seven users in the selected OU, not an export count. |
 | [Start-DeltaSync.ps1](../scripts/Start-DeltaSync.ps1) | [Request accepted](screenshots/delta-sync-request.png). See the completed operations below. |
 
-**Step 189.** The [Operations history](screenshots/delta-sync-completed.png) shows six successful runs. Both `corp.local` and `hybrididentity1.onmicrosoft.com - AAD` completed Delta Import, Delta Synchronization and Export. The newest run is at the top.
+**Step 189, recreated lab.** The [Operations history](screenshots/delta-sync-completed.png) shows six successful runs: two Delta Imports, two Delta Synchronizations and two Exports. The most recent run is at the top.
 
 [Return to the project](../README.md)
