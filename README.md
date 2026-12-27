@@ -1,8 +1,10 @@
 # Hybrid Identity Lab
 
-An Active Directory and Microsoft Entra ID lab covering directory synchronization, password hash synchronization (PHS), pass-through authentication (PTA), Seamless SSO, duplicate-attribute troubleshooting, and recovery after an OU scope change.
+I connected an existing Windows Server 2022 Active Directory domain to Microsoft Entra ID. I changed where users authenticate, diagnosed a duplicate email alias and recovered a cloud user after an OU move triggered deletion.
 
-The project extends an existing `corp.local` lab. The results below come from the recorded September 2026 experiments and December 2026 follow-up checks. These are separate capture sessions, not one uninterrupted deployment.
+**[Practical report (PDF)](evidence/Hybrid-Identity-Lab-Evidence.pdf)** / [Word copy](evidence/Hybrid-Identity-Lab-Evidence.docx) / [Screenshot and CSV index](evidence/evidence-index.md) / [PowerShell scripts](#reusable-powershell-scripts)
+
+The [scope test](evidence/evidence-index.md#scope-deletion-and-recovery) is the quickest way to see what happened. Pages 4 and 5 of the report compare the cloud user before and after recovery.
 
 ## Main findings
 
@@ -35,18 +37,18 @@ The diagram shows logical services. AD DS and Connect were used on the lab serve
 | Later authentication configuration | PTA and Seamless SSO; the configuration capture also showed PHS enabled |
 | User source-anchor attribute | `mS-DS-ConsistencyGuid` |
 
-The original tenant domain identifies the September recovery test. A December Health capture has an edited tenant label, so that image is not used to establish continuity with the original tenant. The [duplicate-attribute report](docs/duplicate-attribute-test.md) explains this evidence limitation.
+The original configuration and scope test took place in September 2026. The December checks were separate sessions. The [evidence index](evidence/evidence-index.md) identifies which results came from each session.
 
 ## Documented results
 
 | Activity | Observed result |
 | --- | --- |
 | Domain and UPN setup | Custom domain verification, alternative UPN suffix and test-user UPN changes were recorded. |
-| IdFix remediation | Anuj, Charles and Shyamali had `TopLevelDomain` findings for `@corp.local` UPNs. Their updates to `@hybrididentity.site` were marked `COMPLETE`, followed by an empty result and an after-export dialog. |
+| IdFix remediation | Anuj, Charles and Shyamali had `TopLevelDomain` findings for `@corp.local` UPNs. Their updates to `@hybrididentity.site` were marked [COMPLETE](evidence/screenshots/idfix-corrections-complete.png). The [follow-up CSV](evidence/exports/IdFix_After_UPN.csv) contains headers only. |
 | Initial synchronization | Alice and Bob appeared in Entra with on-premises synchronization indicated. |
 | PTA | Agent/configuration evidence and a sign-in event with PTA authentication details were captured. |
-| Seamless SSO | Applied policy, Alice's My Apps session and an `HTTP/autologon.microsoftazuread-sso.com` Kerberos ticket were captured. The walkthrough recording has not been attached to this documentation. |
-| Duplicate address | The collision was recorded in ADSync and Health. The later AD query returned Shyamali as the sole owner of the tested alias. Same-tenant cloud clearance needs the original Health evidence. |
+| Seamless SSO | Applied policy, Alice's My Apps session and an `HTTP/autologon.microsoftazuread-sso.com` Kerberos ticket were captured. Still images do not establish whether a password prompt appeared during the session. |
+| Duplicate address | The collision was recorded in ADSync and Health. The later AD query returned Shyamali as the sole owner of the tested alias. Clearance on the original cloud service remains unverified. |
 | Scope deletion and recovery | Entra deletion export: `Deletes = 1`. Return export: `Adds = 1`, followed by a confirming import. The cloud Object ID matched. |
 | Script validation | Status reporting, seven-object OU inventory/CSV, delta preview, accepted delta request and successful completed Operations were recorded on 21 December 2026. |
 
@@ -58,12 +60,12 @@ IdFix is retained as a legacy tool used in this lab. Microsoft [deprecated it on
 - [Attribute flow and identity anchors](docs/attribute-flow.md)
 - [Duplicate proxy-address experiment](docs/duplicate-attribute-test.md)
 - [OU scope deletion and recovery](docs/scope-deletion-recovery.md)
-- [Evidence filenames, captions and capture context](evidence/evidence-index.md)
+- [Evidence by test, with screenshots and CSVs](evidence/evidence-index.md)
 - [Walkthrough outline](docs/video-outline.md)
 
 ## Reusable PowerShell scripts
 
-Keep the three tested `.ps1` files in `scripts/`. They are separate from this Markdown documentation package.
+The [recorded script results](evidence/evidence-index.md#script-validation) show the service status, OU inventory and accepted delta request.
 
 | Script | Purpose |
 | --- | --- |
@@ -107,11 +109,11 @@ A delta cycle includes exports and can process pending deletions. `Success` from
 
 The recorded request was accepted at `2026-12-21T21:31:40Z`. The following AD and Entra imports, synchronizations and exports all showed `success`. The selected final export had zero object changes, which is consistent with no pending changes for that export.
 
-The screenshots establish the normal execution path and preview behavior. They do not claim separate execution of every paused-scheduler, staging-mode or already-running guard branch.
+The [request screenshot](evidence/screenshots/delta-sync-request.png) shows acceptance. The subsequent Operations results are reported from the lab log. The public collection excludes a copy with edited connector names.
 
 ## Evidence and scope of conclusions
 
-The evidence index maps suggested repository filenames to the numbered source log, `Hybrid Identity_Final and check for edits(2).docx`. Upload the selected original screenshots and CSVs using that index; they are not embedded in the Markdown package.
+The [evidence index](evidence/evidence-index.md) links selected screenshots and all nine CSV exports. The [directory issue snapshots](evidence/evidence-index.md#idfix-and-pre-sync-checks) include a blank UPN outside the pilot OU.
 
 The recovered user's Object ID was `209f03c7-6d97-46a8-9ce9-61a72cdbd32f`. Its later Overview also showed **Disabled**. The evidence supports identity continuity, not a successful post-recovery sign-in.
 
@@ -119,15 +121,7 @@ Outage behavior and manual PHS fallback are documented explanations. No controll
 
 ## Walkthrough
 
-Recording link: **not yet attached**.
-
-<!-- Replace the status above with the actual recording URL after uploading the video. -->
-
-Use the [video outline](docs/video-outline.md) to explain password validation, demonstrate the password-free SSO journey, and walk through the existing deletion/recovery evidence. The deletion experiment does not need to be repeated for the recording.
-
-## Publication notes
-
-Use original evidence or clearly labelled redacted copies. Remove passwords, MFA enrollment QR codes and other credentials from public files. Do not change tenant names, timestamps, identifiers or result values to make different runs appear continuous. Specific caption and ordering corrections are listed in the [evidence index](evidence/evidence-index.md#caption-and-order-corrections).
+[Five-minute walkthrough outline](docs/video-outline.md). The video is pending. The outline covers the two password-validation paths, Alice’s SSO session, the alias conflict and the original account recovery.
 
 ## References
 
