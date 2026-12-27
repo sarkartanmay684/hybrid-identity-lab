@@ -18,21 +18,21 @@ The AD account was moved, not deleted and recreated. Under the configured filter
 
 ## Recorded sequence
 
-Step numbers refer to the updated source log. The table presents the logical event order rather than preserving the misplaced screenshot order in that log.
+The [screenshot sequence](../evidence/evidence-index.md#scope-deletion-and-recovery) follows the operations in order. Step numbers refer to the original lab log.
 
 | Stage | Source evidence | Result |
 | --- | --- | --- |
 | Baseline identity | Scope_Test cloud profile and connector properties | Original cloud Object ID recorded. |
-| Move outside scope | Steps 157 and 162 include move/troubleshooting evidence | Existing AD object placed in `ExcludedFromSync`. |
+| Move outside scope | [Step 163, AD check](../evidence/screenshots/scope-excluded-ou.png) | Existing AD object placed in `ExcludedFromSync`. |
 | Import and synchronization | Steps 165-167 | AD changes processed and cloud removal staged. |
 | Pending deletion | Step 169 | One pending user Delete inspected; properties identify Scope_Test. |
 | Deletion export | Step 171 | Entra Export completed with `success` and **Deletes = 1**. |
-| Cloud deletion | Deleted users capture currently under step 168 | Scope_Test appears in Deleted users with deletion and scheduled permanent-deletion dates. |
+| Cloud deletion | [Step 168](../evidence/screenshots/scope-deleted-user.png) | Scope_Test appears in Deleted users with deletion and scheduled permanent-deletion dates. |
 | Return to scope | Step 172 | Same AD user moved back to `HybridSyncPilot`. |
 | Recovery troubleshooting | Steps 173-182, including Entra import at 178 | Unconfirmed cloud change encountered; Entra state imported before retrying synchronization. |
 | Return export | Step 183 | Entra Export completed with `success` and **Adds = 1**. |
 | Confirming import | Step 184 | Successful Entra Delta Import after the return export. |
-| Active user and identity comparison | Step 185 | User visible in All users and Object ID comparison **MATCH**. |
+| All users and identity comparison | Step 185 | User visible in All users and Object ID comparison **MATCH**. |
 | Deleted users check | Step 186 | Scope_Test absent from Deleted users. |
 | Scheduler resumed | Step 187 | Scheduling re-enabled and checked. |
 
@@ -70,5 +70,4 @@ An administrator can permanently delete the user earlier. Permanently deleted us
 5. Perform the confirming Entra import.
 6. Verify All users, Deleted users and the original cloud Object ID.
 
-Step 170 is an **Import-tab view**, not proof of a pending restoration export. Use steps 183-186 for the successful recovery result. See the [evidence index](../evidence/evidence-index.md#scope-deletion-and-recovery) for the capture sequence.
-
+Step 170 shows the **Import tab**. Steps 183 to 186 document the return export, confirming import and account checks. See the [evidence index](../evidence/evidence-index.md#scope-deletion-and-recovery) for the capture sequence.
