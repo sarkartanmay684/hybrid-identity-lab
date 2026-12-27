@@ -1,6 +1,6 @@
 # Authentication methods compared
 
-This lab started with a **Custom Entra Connect installation using PHS** and later changed the password sign-in method to **PTA**. Seamless SSO was configured for a domain-joined client. Step references below use the updated source log described in the [evidence index](../evidence/evidence-index.md).
+This lab started with a **Custom Entra Connect installation using PHS** and later changed the password sign-in method to **PTA**. Seamless SSO was configured for a domain-joined client. Step references below refer to the lab log described in the [evidence index](../evidence/evidence-index.md).
 
 ## Where password validation happens
 
@@ -18,7 +18,7 @@ Seamless SSO works alongside PHS or PTA. It improves the sign-in experience and 
 
 | Source evidence | Recorded observation |
 | --- | --- |
-| Steps 46-63 | Custom installation with PHS; this differs from the initial Express-settings plan. |
+| [Steps 48 to 65](../evidence/screenshots/connect-installation-phs.png) | Custom installation with PHS; this differs from the initial Express-settings plan. |
 | Steps 98-100 | PTA enabled/configured, followed by Alice's password sign-in and authentication details identifying PTA. The configuration view also showed PHS and Seamless SSO enabled. |
 | Steps 116-119 | Intranet Zone policy, Edge InPrivate authentication setting and applied user policy. |
 | Steps 136-137 | Alice's My Apps dashboard and the Kerberos service ticket for `HTTP/autologon.microsoftazuread-sso.com`. |
@@ -30,7 +30,7 @@ The selected user policy was `Hybrid-Seamless-SSO`, applied to `CORP\alice`. The
 - **Intranet Zone: Allow updates to status bar via script** enabled.
 - Edge `AmbientAuthenticationInPrivateModesEnabled` set to `1`, with the policy shown as applied.
 
-The earlier Internet Zone setting was corrected. It should not be described as disabling the final Intranet Zone policy.
+I corrected the earlier Internet Zone setting and kept the final Intranet Zone policy enabled.
 
 ## What the SSO evidence establishes
 
@@ -49,6 +49,5 @@ With PTA, losing every usable agent or DC connection prevents new password valid
 ## Related material
 
 - [Walkthrough outline](video-outline.md)
-- [Authentication evidence filenames](../evidence/evidence-index.md#authentication-and-configuration)
+- [Authentication screenshots](../evidence/evidence-index.md#authentication-and-configuration)
 - [Repository overview](../README.md)
-
