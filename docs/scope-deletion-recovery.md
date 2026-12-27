@@ -1,6 +1,6 @@
 # OU scope deletion and recovery
 
-The September 2026 experiment moved an existing synchronized AD user outside the selected OU, exported the resulting cloud deletion, and recovered the user by returning the same AD object to scope.
+I moved an existing synchronized user outside the selected OU, exported the resulting cloud deletion and recovered the user by returning the same AD object to scope.
 
 ## Test configuration
 
@@ -36,7 +36,7 @@ The [screenshot sequence](../evidence/evidence-index.md#scope-deletion-and-recov
 | Deleted users check | Step 186 | Scope_Test absent from Deleted users. |
 | Scheduler resumed | Step 187 | Scheduling re-enabled and checked. |
 
-The displayed historical deletion time was **28 September 2026, 1:44 AM**. The return export occurred later that day at approximately **7:13 AM**, followed by a confirming import at approximately **7:15 AM**. These are displayed source times; their timezone is not inferred from the separate desktop clock.
+The [deletion export](../evidence/screenshots/scope-deletion-export.png) preceded the [return export](../evidence/screenshots/scope-recovery-export.png) and the [confirming import](../evidence/screenshots/scope-confirming-import.png).
 
 Earlier empty pending-export searches and zero-change exports are troubleshooting context. The one-object pending deletion, successful deletion export and Deleted users entry establish the deletion sequence.
 
@@ -57,9 +57,9 @@ The later Overview showed the user as **Disabled**, with a UPN under `hybrididen
 
 ## Recovery window
 
-Entra normally retains deleted users for **30 days**. The historical capture displayed deletion on **28 September 2026 at 1:44 AM** and scheduled permanent deletion on **28 October 2026 at 1:44 AM**. The recorded recovery happened the same day as deletion.
+Entra normally retains deleted users for **30 days**. The Deleted users view showed the scheduled permanent deletion. I restored the same AD object to scope and recovered the cloud account within that window.
 
-An administrator can permanently delete the user earlier. Permanently deleted users cannot be restored. These dates describe the historical test, not a current countdown for the recovered account. [Microsoft user recovery documentation](https://learn.microsoft.com/en-us/entra/fundamentals/users-restore).
+An administrator can permanently delete a user sooner. Permanently deleted users cannot be restored. [Microsoft user recovery documentation](https://learn.microsoft.com/en-us/entra/fundamentals/users-restore).
 
 ## Recovery path demonstrated
 
