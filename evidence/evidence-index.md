@@ -1,110 +1,66 @@
 # Evidence index
 
-This index maps the selected evidence to suggested repository filenames. The Markdown package contains this index, not the screenshot images, CSV exports, scripts or recording. Add those existing files separately.
+Start with the [six-page practical report (PDF)](Hybrid-Identity-Lab-Evidence.pdf) or [download the Word version](Hybrid-Identity-Lab-Evidence.docx). Pages 4 and 5 follow one account through a cloud deletion and recovery.
 
-Source step numbers refer to **Hybrid Identity_Final and check for edits(2).docx**. Use the original captures when publishing. Filenames below are suggestions; if an actual filename differs, update the relevant reference rather than changing the evidence.
-
-## Capture context
-
-| Capture group | Context |
-| --- | --- |
-| September 2026 | Original configuration and scope deletion/recovery sequence associated with `hybrididentity.onmicrosoft.com`. |
-| 20 December 2026 | Three-user IdFix UPN correction sequence and later AD duplicate-owner query. |
-| 21 December 2026 | IdFix after-export dialog, script outputs and completed synchronization Operations. |
-| Later Health result | Zero duplicate errors are displayed, but the document copy has an edited tenant label. Original tenant/service context is needed before using it as same-tenant resolution proof. |
-
-Keep the capture date, operation time and Health Last sync time distinct. A remote server and local desktop can display different clocks. Use the operation timestamp and label its timezone only when known. Do not use an uploaded image's filename date as the test date.
+The links below open individual excerpts from my lab screenshots. I cropped out unrelated parts of the desktop. Step numbers refer to the private lab log. September 2026 covers the original tenant and scope tests. The December directory and script checks were separate sessions.
 
 ## Authentication and configuration
 
-Store these files in `evidence/screenshots/`.
-
-| Suggested filename | Source | Caption / purpose |
+| Lab step | Evidence | What it shows |
 | --- | --- | --- |
-| `domain-verified.png` | Domain verification sequence | Custom domain shown as verified in the tenant used for that capture. |
-| `connect-installation-phs.png` | Steps 46-63 | Actual Custom installation with PHS. |
-| `source-anchor.png` | Step 63 | User source anchor is mS-DS-ConsistencyGuid. |
-| `ou-filtering.png` | Step 72 | HybridSyncPilot included; TestUsers no longer selected in the final scope. |
-| `connect-authentication-status.png` | Step 98 | Recorded PHS, PTA and Seamless SSO configuration status. |
-| `pta-signin-details.png` | Step 100 | Authentication details identifying PTA for Alice's password sign-in. |
-| `sso-intranet-policy.png` | Step 116 | Saved Intranet Zone policy enabled. |
-| `sso-applied-policy.png` | Step 118 | CORP\alice and Hybrid-Seamless-SSO in applied user policies. |
-| `sso-edge-policy.png` | Step 119 | AmbientAuthenticationInPrivateModesEnabled applied in Edge. |
-| `sso-myapps.png` | Step 136 | My Apps loaded as Alice; pair with the video to establish the password-free journey. |
-| `sso-kerberos-ticket.png` | Step 137 or the later ticket check | HTTP/autologon.microsoftazuread-sso.com ticket in Alice's Windows session. |
+| 49 | [Initial sign-in selection](screenshots/connect-installation-phs.png) | I selected Password Hash Synchronization during Custom setup. |
+| 62 | [Domain verification](screenshots/domain-verified.png) | The wizard shows hybrididentity.site as verified and uses userPrincipalName for sign-in. |
+| 65 | [Source anchor](screenshots/source-anchor.png) | The wizard chose mS-DS-ConsistencyGuid. |
+| 72 | [Final OU selection](screenshots/ou-filtering.png) | HybridSyncPilot is checked. TestUsers is unchecked. |
+| 100 | [Sign-in details](screenshots/pta-signin-details.png) | Entra recorded a password sign-in through pass-through authentication. |
+| 136 and 137 | [Alice’s My Apps session](screenshots/sso-myapps.png) and [Kerberos ticket](screenshots/sso-kerberos-ticket.png) | Alice reached My Apps and her cache contained an HTTP/autologon ticket. The images do not show the entire browser interaction. |
 
-## IdFix
+See [authentication methods](../docs/auth-methods-compared.md) and [attribute flow](../docs/attribute-flow.md).
 
-| Suggested path | Source / date | Purpose |
-| --- | --- | --- |
-| `screenshots/idfix-before.png` | Steps 23-24, December three-user result | Anuj, Charles and Shyamali with TopLevelDomain findings. |
-| `screenshots/idfix-corrections-complete.png` | Step 25, 20 December | Three corrected UPNs with actions marked COMPLETE. |
-| `screenshots/idfix-after.png` | Original empty-result capture in step 25, 20 December | Result after the recorded correction/query sequence. |
-| `screenshots/idfix-after-export.png` | December capture in step 26, 21 December | After-export dialog naming IdFix_After_UPN.csv. |
-| `exports/IdFix_Before_UPN.csv` | Actual saved before-export file | Machine-readable original findings. |
-| `exports/IdFix_After_UPN.csv` | Actual saved after-export file | After-result export. Upload the CSV itself, not only the Save dialog screenshot. |
+## IdFix and pre-sync checks
 
-The IdFix UPN correction activity is complete in the supplied sequence. The empty result is limited to the attributes analyzed; the schema warning excluded attributes including proxyAddresses. Keep the September empty-result screenshot separate if retained as historical context. It is not the December after-result.
+| Evidence | Result |
+| --- | --- |
+| [Before](screenshots/idfix-before.png) and [completed actions](screenshots/idfix-corrections-complete.png), steps 24 and 25 | On 20 December, I updated three UPNs from corp.local to hybrididentity.site. The three actions show COMPLETE. |
+| [UPN findings](exports/IdFix_Before_UPN.csv) and [UPN follow-up](exports/IdFix_After_UPN.csv) | The first file identifies three users. The follow-up CSV contains headers only. |
+| [Earlier IdFix export](exports/IdFix_Before.csv) and [follow-up](exports/IdFix_After.csv) | A separate export pair, distinct from the three UPN corrections. |
+| Pre-sync issues [before](exports/PreSync-Before/Directory-Issues.csv) and [after](exports/PreSync-After/Directory-Issues.csv) | Both retain a blank UPN for an account outside the pilot OU. |
+| Directory objects [before](exports/PreSync-Before/Directory-Objects.csv) and [after](exports/PreSync-After/Directory-Objects.csv) | AD snapshots, separate from the Entra export history. |
+
+The IdFix schema warning excluded proxyAddresses from analysis. I checked that attribute separately.
 
 ## Duplicate attribute test
 
-| Suggested filename under `screenshots/` | Source | Caption / purpose |
-| --- | --- | --- |
-| `duplicate-event-error.png` | Step 151 | ADSync Event 6941 and AttributeValueMustBeUnique. |
-| `duplicate-health-error.png` | Step 152 | QuarantinedAttributeValueMustBeUnique and the actual affected service/tenant. |
-| `duplicate-alias-removed.png` | Step 153 | Conflicting alias removed from Tanmay. |
-| `duplicate-ad-corrected.png` | Step 154 | AD domain query returns Shyamali as the sole owner of the tested alias. |
-| `duplicate-health-cleared.png` | Original Health capture to accompany step 154 | Use the unedited service name and exact displayed Last sync time. Same-tenant resolution is not established by the edited-label copy. |
+I assigned one SMTP alias to two test users. The [Application log](screenshots/duplicate-event-error.png) shows ADSync Event 6941. Connect Health recorded [one duplicate](screenshots/duplicate-health-count.png) and [identified both users](screenshots/duplicate-health-error.png) in September (steps 151 and 152).
 
-If the clean Health capture belongs to a different tenant, label it as a separate clean-state check. Preserve that distinction in [the report](../docs/duplicate-attribute-test.md).
+I removed the alias from Tanmay. The [December AD query](screenshots/duplicate-ad-corrected.png) returned only Shyamali (step 154). The later Health image has an edited tenant label, so I excluded it. Clearance on the original cloud service remains unverified. See the [test details and AD query](../docs/duplicate-attribute-test.md).
 
 ## Scope deletion and recovery
 
-| Suggested filename under `screenshots/` | Source | Caption / purpose |
-| --- | --- | --- |
-| `scope-object-id-before.png` | Original Scope_Test cloud profile / baseline evidence | Original Object ID used for the later comparison. |
-| `scope-pending-delete.png` | Step 169 | One pending Delete; object properties identify Scope_Test. |
-| `scope-deletion-export.png` | Step 171 | Successful Entra export with Deletes = 1. |
-| `scope-deleted-user.png` | Deleted users image under step 168 | Place after the deletion export in the narrative. Preserve the displayed deletion and permanent-deletion dates. |
-| `scope-unconfirmed-change-import.png` | Step 178 | Entra import before retrying synchronization during recovery. |
-| `scope-recovery-export.png` | Step 183 | Successful Entra return export with Adds = 1. |
-| `scope-confirming-import.png` | Step 184 | Entra Delta Import confirming the return export. |
-| `scope-object-id-after.png` | Step 185 | Same Object ID in the later Overview. Caption the Disabled status separately. |
-| `scope-removed-from-deleted-users.png` | Step 186 | Scope_Test absent from Deleted users after recovery. |
+The evidence follows the order of the operations. The Deleted users screenshot appears earlier in the source log than the export that caused it.
 
-The Object ID comparison is `209f03c7-6d97-46a8-9ce9-61a72cdbd32f` before and after recovery. The [recovery report](../docs/scope-deletion-recovery.md) explains what that establishes.
+| Stage | Lab step | Evidence |
+| --- | --- | --- |
+| Baseline | 155 | [Original Entra Object ID](screenshots/scope-object-id-before.png) |
+| Move out of scope | 163 | [AD location in ExcludedFromSync](screenshots/scope-excluded-ou.png) |
+| Pending cloud change | 169 | [Pending Delete for Scope_Test](screenshots/scope-pending-delete.png) |
+| Export deletion | 171 | [Successful export with one deletion](screenshots/scope-deletion-export.png) |
+| Cloud result | 168 | [Deleted users shows 28 September and the scheduled 28 October permanent deletion](screenshots/scope-deleted-user.png) |
+| Move back into scope | 172 | [AD location in HybridSyncPilot](screenshots/scope-return-ou.png) |
+| Return export | 183 | [Successful export with one add](screenshots/scope-recovery-export.png) |
+| Confirmation | 184 | [Entra Delta Import](screenshots/scope-confirming-import.png) |
+| Identity comparison | 185 | [Matching Object ID](screenshots/scope-object-id-after.png) and [Disabled status](screenshots/scope-account-status.png) |
+
+The [recovery report](../docs/scope-deletion-recovery.md) explains the import needed before retrying synchronization. The later profile establishes identity continuity. It does not show a successful post-recovery sign-in.
 
 ## Script validation
 
-| Suggested path | Source | Recorded observation |
-| --- | --- | --- |
-| `screenshots/sync-status-output.png` | Step 188 | ADSync Running, SyncCycleEnabled True, SchedulerSuspended False, StagingModeEnabled False, SyncCycleInProgress False; no connector running at the snapshot. |
-| `screenshots/ou-inventory-output.png` | Step 188 | Seven objects returned; CSV saved and Test-Path returned True. |
-| `screenshots/delta-sync-request.png` | Step 188 | WhatIf preview and accepted request at 2026-12-21T21:31:40Z. |
-| `screenshots/delta-sync-completed.png` | Original Operations capture for step 189 | Corresponding imports, synchronizations and exports show success. Preserve original connector names. |
-| `exports/ou-scope-inventory-20261221-212354.csv` | Actual saved inventory file | OU-scope inventory, not a successful-export report. Keep the actual filename if it differs. |
+| Script | 21 December 2026, step 188 |
+| --- | --- |
+| [Get-SyncStatus.ps1](../scripts/Get-SyncStatus.ps1) | [Service and scheduler](screenshots/sync-status-output.png): ADSync running, scheduler enabled, no cycle in progress. |
+| [Get-ScopeObjects.ps1](../scripts/Get-ScopeObjects.ps1) | [OU inventory](screenshots/ou-inventory-output.png) and [exported CSV](exports/ou-scope-inventory-20261221-212354.csv): seven users in the selected OU, not an export count. |
+| [Start-DeltaSync.ps1](../scripts/Start-DeltaSync.ps1) | [Accepted request](screenshots/delta-sync-request.png) at 21:31:40 UTC. Acceptance alone does not establish completion. |
 
-The inventory listed Alice, Anuj, Bob, Charles, Scope_Test, Shyamali and Tanmay. The initial missing-folder export error was corrected; it is not a pending script failure.
+The subsequent Operations history showed successful imports, synchronization and exports. This collection omits the step 189 image because its connector names were edited.
 
-## Caption and order corrections
-
-1. **Step 25:** replace the two Edited composite images with original captures. Keep the original COMPLETE and after-result evidence.
-2. **Step 26:** separate the September image from the December after-export capture, or omit the older image from the December narrative.
-3. **Step 115:** describe the earlier Internet Zone correction. Keep the final Intranet Zone policy enabled as recorded in step 116.
-4. **Step 154:** replace the Edited tenant label copy. Do not infer tenant continuity from the altered label.
-5. **Step 168:** place the Deleted users image after the deletion export in step 171.
-6. **Step 170:** use this caption: “Entra connector-space object, Import tab. The view shows Scope_Test's imported representation; it does not by itself establish a pending restoration export.”
-7. **Step 189:** use the original Operations capture instead of the Edited connector names copy.
-
-These are publication corrections. They do not require repeating the completed IdFix corrections, script tests or deletion experiment.
-
-## Linking evidence after upload
-
-After an image exists in the repository, a document inside `docs/` can embed it with:
-
-```markdown
-![Successful Entra deletion export with Deletes = 1](../evidence/screenshots/scope-deletion-export.png)
-```
-
-Keep original evidence privately. Publish selected copies with passwords, MFA enrollment QR codes and other credentials excluded. If identifiers are redacted, make the redaction obvious rather than substituting a different factual value.
-
+[Return to the project](../README.md)
