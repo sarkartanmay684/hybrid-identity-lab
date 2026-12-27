@@ -34,7 +34,7 @@ I corrected the earlier Internet Zone setting and kept the final Intranet Zone p
 
 ## What the SSO evidence establishes
 
-Applied policy, a ticket and the signed-in dashboard provide supporting evidence for the SSO setup. The password-entry sequence in step 120 is a password sign-in test, not proof of a password-free journey. A continuous fresh-browser recording has not been linked to these documents.
+Applied policy, a ticket and the signed-in dashboard provide supporting evidence for the SSO setup. The password-entry sequence in step 120 is a password sign-in test, not proof of a password-free journey. The screenshots show the session and the ticket, but they do not show every browser prompt.
 
 The recorded tenant-specific URL was `https://myapps.microsoft.com/hybrididentity.site`. Microsoft also supports testing with a tenant's `onmicrosoft.com` domain; that suffix does not inherently prevent Seamless SSO. See the [SSO quickstart](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-sso-quick-start).
 
@@ -48,6 +48,6 @@ With PTA, losing every usable agent or DC connection prevents new password valid
 
 ## Related material
 
-- [Walkthrough outline](video-outline.md)
+- [Written walkthrough](../README.md#walkthrough)
 - [Authentication screenshots](../evidence/evidence-index.md#authentication-and-configuration)
 - [Repository overview](../README.md)
