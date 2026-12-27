@@ -28,7 +28,7 @@ The diagram shows logical services. AD DS and Connect were used on the lab serve
 | Server role | Existing Windows Server AD lab and Entra Connect Sync server, referred to as SERVER-01 in the project |
 | Client | Domain-joined CLIENT-01 |
 | AD domain / NetBIOS name | `corp.local` / `CORP` |
-| September tenant domain | `hybrididentity.onmicrosoft.com` |
+| Original tenant domain | `hybrididentity.onmicrosoft.com` |
 | Custom domain used in the original lab | `hybrididentity.site`, verified and added as an alternative AD UPN suffix |
 | Installation path | **Custom installation with PHS**, rather than the Express installation proposed in the initial brief |
 | Initial selected OUs | `HybridSyncPilot` and `TestUsers` in the installation evidence |
@@ -37,7 +37,7 @@ The diagram shows logical services. AD DS and Connect were used on the lab serve
 | Later authentication configuration | PTA and Seamless SSO; the configuration capture also showed PHS enabled |
 | User source-anchor attribute | `mS-DS-ConsistencyGuid` |
 
-The original configuration and scope test took place in September 2026. The December checks were separate sessions. The [evidence index](evidence/evidence-index.md) identifies which results came from each session.
+I tested OU filtering and account recovery on the original service. The later script run used `hybrididentity1.onmicrosoft.com - AAD`. The [evidence index](evidence/evidence-index.md) separates those results.
 
 ## Documented results
 
@@ -48,11 +48,11 @@ The original configuration and scope test took place in September 2026. The Dece
 | Initial synchronization | Alice and Bob appeared in Entra with on-premises synchronization indicated. |
 | PTA | Agent/configuration evidence and a sign-in event with PTA authentication details were captured. |
 | Seamless SSO | Applied policy, Alice's My Apps session and an `HTTP/autologon.microsoftazuread-sso.com` Kerberos ticket were captured. Still images do not establish whether a password prompt appeared during the session. |
-| Duplicate address | The collision was recorded in ADSync and Health. The later AD query returned Shyamali as the sole owner of the tested alias. Clearance on the original cloud service remains unverified. |
+| Duplicate address | ADSync and Connect Health identified the conflict. After I removed the alias from Tanmay, the AD query returned only Shyamali. A [follow-up report](docs/duplicate-attribute-test.md#cloud-result-and-evidence-limitation) showed zero duplicates under a different service name. Clearance on the original service remains unverified. |
 | Scope deletion and recovery | Entra deletion export: `Deletes = 1`. Return export: `Adds = 1`, followed by a confirming import. The cloud Object ID matched. |
-| Script validation | Status reporting, seven-object OU inventory/CSV, delta preview, accepted delta request and successful completed Operations were recorded on 21 December 2026. |
+| Script validation | ADSync was running. The pilot OU contained seven users. After the preview and accepted delta request, [all six connector operations](evidence/screenshots/delta-sync-completed.png) succeeded. |
 
-IdFix is retained as a legacy tool used in this lab. Microsoft [deprecated it on 30 June 2026](https://github.com/microsoft/idfix). Its schema warning excluded some attributes, including `proxyAddresses`, so the empty result is not a claim that every directory attribute was checked. The duplicate address was checked separately.
+I used [IdFix](https://github.com/microsoft/idfix) as a legacy tool. Its schema warning excluded some attributes, including `proxyAddresses`. I checked the duplicate address separately in AD and Connect Health.
 
 ## Documentation
 
@@ -65,7 +65,7 @@ IdFix is retained as a legacy tool used in this lab. Microsoft [deprecated it on
 
 ## Reusable PowerShell scripts
 
-The [recorded script results](evidence/evidence-index.md#script-validation) show the service status, OU inventory and accepted delta request.
+The [script results](evidence/evidence-index.md#script-validation) include the service and scheduler status, OU inventory, delta request and completed connector runs.
 
 | Script | Purpose |
 | --- | --- |
@@ -107,9 +107,14 @@ When the lab is ready to process pending changes, request the cycle:
 
 A delta cycle includes exports and can process pending deletions. `Success` from the request means it was accepted; the completed Operations entries establish the subsequent run results. This distinction follows the [scheduler model](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-sync-feature-scheduler).
 
-The recorded request was accepted at `2026-12-21T21:31:40Z`. The following AD and Entra imports, synchronizations and exports all showed `success`. The selected final export had zero object changes, which is consistent with no pending changes for that export.
+The [PowerShell result](evidence/screenshots/delta-sync-request.png) shows that the scheduler accepted the request. The [Operations history](evidence/screenshots/delta-sync-completed.png) shows that both connectors completed all three stages.
 
-The [request screenshot](evidence/screenshots/delta-sync-request.png) shows acceptance. The subsequent Operations results are reported from the lab log. The public collection excludes a copy with edited connector names.
+| Connector | Delta Import | Delta Synchronization | Export |
+| --- | --- | --- | --- |
+| `corp.local` | success | success | success |
+| `hybrididentity1.onmicrosoft.com - AAD` | success | success | success |
+
+These results verify the script run. They do not establish whether the duplicate alias cleared on the original service.
 
 ## Evidence and scope of conclusions
 
