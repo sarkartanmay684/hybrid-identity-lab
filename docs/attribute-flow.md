@@ -17,7 +17,7 @@ An import does not itself export a change. Synchronization processes staged data
 
 ## Source anchor, Immutable ID and Object ID
 
-Step 63 of the updated installation record identifies **`mS-DS-ConsistencyGuid` as the user source-anchor attribute**.
+[Step 65 of the installation record](../evidence/screenshots/source-anchor.png) identifies **`mS-DS-ConsistencyGuid` as the user source-anchor attribute**.
 
 | Identifier | Meaning |
 | --- | --- |
@@ -29,7 +29,7 @@ Step 63 of the updated installation record identifies **`mS-DS-ConsistencyGuid` 
 | Distinguished name | The object's AD location/name. It changes when the object moves between OUs. |
 | UPN | The user's sign-in name. It is not the configured stable identity anchor. |
 
-The relationship to document is `mS-DS-ConsistencyGuid` anchor bytes to `onPremisesImmutableId`. Do not substitute the portal's Object ID for the Immutable ID. See [Microsoft Connect design concepts](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/plan-connect-design-concepts).
+The cloud Object ID and the Base64 representation of the AD anchor serve different purposes. See [Microsoft Connect design concepts](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/plan-connect-design-concepts).
 
 Moving the same AD object between OUs preserves its source-anchor value. It can still change whether that object is in synchronization scope. Deleting and recreating an AD user is a different operation and was not the recovery used here.
 
@@ -61,4 +61,3 @@ These observations illustrate why importing the cloud state belongs to the synch
 - An OU inventory lists AD objects. It does not evaluate all synchronization rules or prove cloud export.
 
 The [scope recovery report](scope-deletion-recovery.md) supplies the full event sequence. The [evidence index](../evidence/evidence-index.md) identifies the corresponding captures.
-
