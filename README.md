@@ -1,6 +1,6 @@
 # Hybrid Identity Lab
 
-I connected an existing Windows Server 2022 Active Directory domain to Microsoft Entra ID. I changed where users authenticate, diagnosed a duplicate email alias and recovered a cloud user after an OU move triggered deletion.
+I connected my Windows Server 2022 Active Directory domain, `corp.local`, to Microsoft Entra ID in `hybrididentity.onmicrosoft.com`. I compared sign-in methods, investigated a duplicate email alias and recovered a cloud account after moving a user outside the synchronization scope.
 
 **[Practical report (PDF)](evidence/Hybrid-Identity-Lab-Evidence.pdf)** / [Screenshot and CSV index](evidence/evidence-index.md) / [PowerShell scripts](#reusable-powershell-scripts)
 
@@ -28,7 +28,7 @@ The diagram shows logical services. AD DS and Connect were used on the lab serve
 | Server role | Existing Windows Server AD lab and Entra Connect Sync server, referred to as SERVER-01 in the project |
 | Client | Domain-joined CLIENT-01 |
 | AD domain / NetBIOS name | `corp.local` / `CORP` |
-| Original tenant domain | `hybrididentity.onmicrosoft.com` |
+| Microsoft Entra tenant | `hybrididentity.onmicrosoft.com` |
 | Custom domain used in the original lab | `hybrididentity.site`, verified and added as an alternative AD UPN suffix |
 | Installation path | **Custom installation with PHS**, rather than the Express installation proposed in the initial brief |
 | Initial selected OUs | `HybridSyncPilot` and `TestUsers` in the installation evidence |
@@ -37,7 +37,7 @@ The diagram shows logical services. AD DS and Connect were used on the lab serve
 | Later authentication configuration | PTA and Seamless SSO; the configuration capture also showed PHS enabled |
 | User source-anchor attribute | `mS-DS-ConsistencyGuid` |
 
-I tested OU filtering and account recovery on the original service. The later script run used `hybrididentity1.onmicrosoft.com - AAD`. The [evidence index](evidence/evidence-index.md) separates those results.
+**About the evidence.** I ran the original lab in `hybrididentity.onmicrosoft.com`. After losing access, I rebuilt the lab to capture missing screenshots. The [evidence index](evidence/evidence-index.md) identifies the recreated checks, including the zero-error report and the PowerShell validation runs.
 
 ## Documented results
 
@@ -48,9 +48,9 @@ I tested OU filtering and account recovery on the original service. The later sc
 | Initial synchronization | Alice and Bob appeared in Entra with on-premises synchronization indicated. |
 | PTA | Agent/configuration evidence and a sign-in event with PTA authentication details were captured. |
 | Seamless SSO | Applied policy, Alice's My Apps session and an `HTTP/autologon.microsoftazuread-sso.com` Kerberos ticket were captured. Still images do not establish whether a password prompt appeared during the session. |
-| Duplicate address | ADSync and Connect Health identified the conflict. After I removed the alias from Tanmay, the AD query returned only Shyamali. A [follow-up report](docs/duplicate-attribute-test.md#cloud-result-and-evidence-limitation) showed zero duplicates under a different service name. Clearance on the original service remains unverified. |
+| Duplicate address | Connect Health identified two users with the same alias. After I removed it from Tanmay, the AD query returned only Shyamali. The [zero-error report](docs/duplicate-attribute-test.md#cloud-result-and-evidence-limitation) comes from the recreated lab. |
 | Scope deletion and recovery | Entra deletion export: `Deletes = 1`. Return export: `Adds = 1`, followed by a confirming import. The cloud Object ID matched. |
-| Script validation | ADSync was running. The pilot OU contained seven users. After the preview and accepted delta request, [all six connector operations](evidence/screenshots/delta-sync-completed.png) succeeded. |
+| Script validation (recreated lab) | ADSync was running. The pilot OU contained seven users. After my delta request, [all six connector operations](evidence/screenshots/delta-sync-completed.png) succeeded. |
 
 I used [IdFix](https://github.com/microsoft/idfix) as a legacy tool. Its schema warning excluded some attributes, including `proxyAddresses`. I checked the duplicate address separately in AD and Connect Health.
 
@@ -65,7 +65,7 @@ I used [IdFix](https://github.com/microsoft/idfix) as a legacy tool. Its schema 
 
 ## Reusable PowerShell scripts
 
-The [script results](evidence/evidence-index.md#script-validation) include the service and scheduler status, OU inventory, delta request and completed connector runs.
+I tested these scripts in the recreated lab. The [recorded results](evidence/evidence-index.md#script-validation) cover the service, scheduler, OU inventory, delta request and completed connector runs.
 
 | Script | Purpose |
 | --- | --- |
@@ -107,14 +107,14 @@ When the lab is ready to process pending changes, request the cycle:
 
 A delta cycle includes exports and can process pending deletions. `Success` from the request means it was accepted; the completed Operations entries establish the subsequent run results. This distinction follows the [scheduler model](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-sync-feature-scheduler).
 
-The [PowerShell result](evidence/screenshots/delta-sync-request.png) shows that the scheduler accepted the request. The [Operations history](evidence/screenshots/delta-sync-completed.png) shows that both connectors completed all three stages.
+In the recreated lab, the [PowerShell result](evidence/screenshots/delta-sync-request.png) shows that the scheduler accepted the request. The [Operations history](evidence/screenshots/delta-sync-completed.png) shows what finished. The published excerpt omits the connector names.
 
-| Connector | Delta Import | Delta Synchronization | Export |
+| Connector in the recreated lab | Delta Import | Delta Synchronization | Export |
 | --- | --- | --- | --- |
 | `corp.local` | success | success | success |
-| `hybrididentity1.onmicrosoft.com - AAD` | success | success | success |
+| Microsoft Entra ID | success | success | success |
 
-These results verify the script run. They do not establish whether the duplicate alias cleared on the original service.
+These runs validate the delta script. I could not verify the final Connect Health status of the original tenant.
 
 ## Evidence and scope of conclusions
 
@@ -136,4 +136,3 @@ Outage behavior and manual PHS fallback are documented explanations. No controll
 - [Microsoft: synchronization architecture](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/concept-azure-ad-connect-sync-architecture)
 - [Microsoft: configure filtering](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-sync-configure-filtering)
 - [Microsoft: restore deleted users](https://learn.microsoft.com/en-us/entra/fundamentals/users-restore)
-
