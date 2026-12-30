@@ -35,7 +35,7 @@ I assigned the same SMTP alias to Tanmay and Shyamali. The [Application log](scr
 
 I removed the alias from Tanmay. The [AD query](screenshots/duplicate-ad-corrected.png) returned only Shyamali (step 154).
 
-**Recreated lab:** The [Connect Health excerpt](screenshots/duplicate-health-separate-service.png) shows zero duplicate attributes. I could not confirm clearance on the original tenant. [What each check establishes](../docs/duplicate-attribute-test.md#cloud-result-and-evidence-limitation).
+**Recreated lab:** The [Connect Health excerpt](screenshots/duplicate_health_separate_service.png) shows zero duplicate attributes. I could not confirm clearance on the original tenant. [What each check establishes](../docs/duplicate-attribute-test.md#cloud-result-and-evidence-limitation).
 
 ## Scope deletion and recovery
 
