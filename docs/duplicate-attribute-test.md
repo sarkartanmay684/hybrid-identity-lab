@@ -51,7 +51,7 @@ Connect Health [identified both users](../evidence/screenshots/duplicate-health-
 | --- | --- | --- |
 | [Original Connect Health report](../evidence/screenshots/duplicate-health-count.png) | 1 duplicate | The original service flagged the conflict. |
 | [AD query after correction](../evidence/screenshots/duplicate-ad-corrected.png) | 1 matching user | Only Shyamali retained the alias in the queried domain. |
-| [Recreated lab: Connect Health report](../evidence/screenshots/duplicate-health-separate-service.png) | 0 duplicates | The recreated environment reported no duplicate attributes. |
+| [Recreated lab: Connect Health report](../evidence/screenshots/duplicate_health_separate_service.png) | 0 duplicates | The recreated environment reported no duplicate attributes. |
 
 The zero count and the [completed sync operations](../evidence/screenshots/delta-sync-completed.png) came from the recreated lab. I omitted the service and connector names from these two excerpts. The original cloud result remains unverified.
 
